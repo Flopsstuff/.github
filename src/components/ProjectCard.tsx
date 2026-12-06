@@ -45,14 +45,16 @@ export default function ProjectCard({ project }: Props) {
       <div className={styles.divider} aria-hidden />
 
       <div className={styles.links}>
-        <a
-          href={project.repoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className={styles.link}
-        >
-          Repo ↗
-        </a>
+        {project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.link}
+          >
+            Repo ↗
+          </a>
+        )}
         {project.npmUrl && (
           <a
             href={project.npmUrl}

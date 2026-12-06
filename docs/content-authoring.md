@@ -78,6 +78,10 @@ substance - detailed, not padded.
   assets into this repo for this. A file kept in Git LFS has to come from
   `https://media.githubusercontent.com/media/...` - the `raw.` host serves the
   130-byte pointer, not the image.
+  If the project's repo is private nothing can be hot-linked from it: copy the
+  few images the page needs into `public/projects/<slug>/`, resized to at most
+  1200 px on the long side and around 100 KB each, and link them as
+  `/projects/<slug>/<file>.jpg`.
 - **Two images on consecutive lines of one paragraph** (no blank line between
   them) are laid out side by side, wrapping to full width on a narrow screen.
   That is how to show a pair of portrait photos without giving each one a whole

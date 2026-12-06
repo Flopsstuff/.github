@@ -13,7 +13,8 @@ export interface Project {
   description: string;
   /** 1200x675 card/hero image in `public/projects/`. */
   image?: string;
-  repoUrl: string;
+  /** Omitted for projects whose source is private: the card and page then show no repo link. */
+  repoUrl?: string;
   webUrl?: string;
   npmUrl?: string;
   status?: "active" | "experimental" | "fork" | "completed" | "archived";
@@ -40,6 +41,18 @@ export const CATEGORY_ORDER: ProjectCategory[] = [
 // category block, not at the end - and gets the same treatment in the matching
 // `profile/README.md` table. See "Adding a project" in README.md.
 export const projects: Project[] = [
+  {
+    slug: "bookworm",
+    name: "Bookworm",
+    category: "ai-dev-tooling",
+    tagline:
+      "A pipeline that turns a book into a post and a one-minute video with a virtual host.",
+    description:
+      "Bookworm turns a book into a Telegram post and a one-minute video: book, then summary and key points, then the Telegram channel, then a video with a presenter, then Telegram and Instagram Reels. The presenter is a virtual character, Aina, and she is always the same person - the background and the words change from book to book, her face and voice do not. An AI agent (Claude Code) reads each book in full and writes the summary, the spoken key points, the scene and the storyboard; image and video models draw the scene and bring Aina to life in it; n8n runs every step as its own idempotent workflow and calls the agent through Ambassy. Books are already coming out in the channel; video rendering still runs from local scripts while it moves into n8n.",
+    image: "/projects/bookworm.jpg",
+    webUrl: "https://t.me/bookworm_flopbut",
+    status: "active",
+  },
   {
     slug: "otomoto-mcp",
     name: "otomoto-mcp",
