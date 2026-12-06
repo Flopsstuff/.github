@@ -48,7 +48,7 @@ export const projects: Project[] = [
     tagline:
       "A pipeline that turns a book into a post and a one-minute video with a virtual host.",
     description:
-      "Bookworm turns a book into a Telegram post and a one-minute video: book, then summary and key points, then the Telegram channel, then a video with a presenter, then Telegram and Instagram Reels. The presenter is a virtual character, Aina, and she is always the same person - the background and the words change from book to book, her face and voice do not. An AI agent (Claude Code) reads each book in full and writes the summary, the spoken key points, the scene and the storyboard; image and video models draw the scene and bring Aina to life in it; n8n runs every step as its own idempotent workflow and calls the agent through Ambassy. Books are already coming out in the channel; video rendering still runs from local scripts while it moves into n8n.",
+      "Bookworm turns a book into a post and a one-minute video: book, then summary and key points, then a post in the Telegram channel, then a video with a presenter, published to Telegram and Instagram. The presenter is a virtual character, Aina, and she is always the same person - the background and the words change from book to book, her face and voice do not. An AI agent reads each book in full and writes the summary, the spoken key points, the scene and the storyboard; image and video models draw the scene and bring Aina to life in it; n8n runs the steps and hands the thinking ones to the agent through Ambassy. Books are already coming out in the channel.",
     image: "/projects/bookworm.jpg",
     webUrl: "https://t.me/bookworm_flopbut",
     status: "active",
