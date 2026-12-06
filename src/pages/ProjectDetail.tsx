@@ -74,14 +74,16 @@ export default function ProjectDetail() {
         )}
 
         <div className={styles.links}>
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className={styles.linkBtn}
-          >
-            View on GitHub ↗
-          </a>
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.linkBtn}
+            >
+              View on GitHub ↗
+            </a>
+          )}
           {project.npmUrl && (
             <a
               href={project.npmUrl}
@@ -97,7 +99,11 @@ export default function ProjectDetail() {
               href={project.webUrl}
               target="_blank"
               rel="noreferrer"
-              className={`${styles.linkBtn} ${styles.linkBtnSecondary}`}
+              className={
+                project.repoUrl
+                  ? `${styles.linkBtn} ${styles.linkBtnSecondary}`
+                  : styles.linkBtn
+              }
             >
               Website ↗
             </a>
