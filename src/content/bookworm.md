@@ -8,6 +8,8 @@ Reels.
 The presenter is a virtual character, **Aina**, and she is always the same person. From one
 book to the next the background and the words change; her face and her voice do not.
 
+![Aina, the virtual presenter, standing on a wooden jetty above a clear sea, in a wide shot from one of the book videos.](/projects/bookworm/aina-wide.jpg)
+
 ## Why it exists
 
 Bookworm reads the whole book and hands back the part you can use in a minute: not a
@@ -47,6 +49,11 @@ book -> summary and key points -> Telegram post
    Reels the agent also builds a 9:16 cover: the wide shot of Aina, the book's cover and its
    title.
 
+From an empty scene to a finished Reels cover, for Kafka's *The Metamorphosis*:
+
+![The empty background the image model drew for The Metamorphosis: a shabby room with faded floral wallpaper and a rainy window.](/projects/bookworm/kafka-scene.jpg)
+![The finished 9:16 Reels cover for the same book: Aina in that room, with the book's cover and its title below her.](/projects/bookworm/kafka-cover-ig.jpg)
+
 You can also ask a question about a book. The agent answers from that book's text only, and
 is guarded against prompt injection.
 
@@ -59,6 +66,8 @@ is guarded against prompt injection.
 | Thinking steps | Claude Code - reading, key points, the scene prompt, the storyboard, the Reels cover, and answers to questions about a book. n8n calls the agent through the [Ambassy](https://stuff.flopbut.pl/projects/ambassy) bridge (A2A). |
 | Images and video | Gemini for the scene and the shots of Aina, Gemini Omni for the talking video. |
 | Storage | Google Drive, one shelf per genre - the source of truth for each book's files. |
+
+![Aina in the Bookworm studio: a library with full bookshelves, and a desk with monitors showing the pipeline and the video edit.](/projects/bookworm/studio-close.jpg)
 
 **Status:** working - books are coming out in the channel. Video rendering still runs from
 local scripts; moving it into n8n is in progress.
