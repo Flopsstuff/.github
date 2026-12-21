@@ -9,7 +9,7 @@ answer comes back as speech out of the speaker. The first unit is built into an 
 with an LED-ring clock behind the grille and a knob on the back. *Keryx* (κῆρυξ) is Greek for
 a herald, the one who speaks aloud for Hermes.
 
-![The Keryx prototype: the reSpeaker Flex core board with the XIAO ESP32S3 underneath, its circular four-microphone array and the Wi-Fi antenna](https://media.githubusercontent.com/media/Flopsstuff/keryx/main/docs/images/keryx-prototype.jpg)
+![The Keryx core: the reSpeaker Flex core board with the XIAO ESP32S3 underneath, its circular four-microphone array and the Wi-Fi antenna](https://media.githubusercontent.com/media/Flopsstuff/keryx/main/docs/images/keryx-prototype.jpg)
 
 ## Why it exists
 
