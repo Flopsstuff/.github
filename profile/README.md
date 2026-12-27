@@ -46,6 +46,7 @@ The **Repo** link takes you to the source; where a hosted version or package exi
 
 | Project | What it is | Links |
 | --- | --- | --- |
+| **Telaina** | Call Aina, the host of the Bookworm channel, and talk about the books she has read - a speech-to-speech voice on the xAI Realtime API, a local library in the Bookworm layout she can open and search during the call, and the Telaius modem on a Raspberry Pi to answer incoming calls. | [Repo](https://github.com/Flopsstuff/telaina) |
 | **n8n** | Self-hosted n8n behind a Cloudflare Tunnel, no ports forwarded on the router - Docker Compose with PostgreSQL 15 and cloudflared, deployed by a self-hosted GitHub Actions runner that pulls first, dumps the database, then restarts, plus a weekly update run. Redis is up but unused: queue mode is not set up. | [Repo](https://github.com/Flopsstuff/n8n) |
 | **ShaRiki** | Shake a Żabka Triki BLE token and play maracas, cabasa, shekere, egg shaker, ganzá or a rainstick - a Rust CLI that turns the token's IMU into shake energy and hits and drives a real-time PhISEM synth (after Perry Cook's STK), with presets in editable JSON. | [Repo](https://github.com/Flopsstuff/ShaRiki) |
 | **voistic** | A physical Wi-Fi button for voice input - hold the ESP32-S3 button and your voice streams to a Go server on the LAN, which transcribes it with Groq Whisper and pastes the text into the active window; short presses run bound actions, and the board sleeps between them. | [Repo](https://github.com/Flopsstuff/voistic) |

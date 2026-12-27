@@ -30,6 +30,7 @@ KNOWN = {
     "triki.jpg": "light, kept over a regrade",
     "flopcoin.jpg": "off-palette, kept over a regrade",
     "korovany.jpg": "HUD in frame, kept over a re-frame",
+    "telaina.jpg": "owner's picture with the phone number badge, kept as supplied",
 }
 
 
