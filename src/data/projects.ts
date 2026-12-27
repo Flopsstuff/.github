@@ -212,6 +212,18 @@ export const projects: Project[] = [
     status: "active",
   },
   {
+    slug: "telaina",
+    name: "Telaina",
+    category: "hardware",
+    tagline:
+      "Aina, the host of the Bookworm channel, answers a phone call and talks about the books she has read.",
+    description:
+      "Telaina gives Aina, the virtual host of the Bookworm channel, a telephone number. You call it, she picks up, and you talk with her about the books she has read. The voice is a speech-to-speech realtime model; the books are a local library in the Bookworm layout, built into a catalogue that she can open, search and quote from during the call; the telephone is the 4G modem from Telaius on a Raspberry Pi. The conversation works today on a computer with a microphone and headphones, and the service that answers incoming calls is running on the Pi; a real incoming call has not been tested yet.",
+    image: "/projects/telaina.jpg",
+    repoUrl: "https://github.com/Flopsstuff/telaina",
+    status: "experimental",
+  },
+  {
     slug: "n8n",
     name: "n8n",
     category: "hardware",
