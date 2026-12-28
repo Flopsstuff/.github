@@ -25,7 +25,8 @@ It is also a conversation rather than a command line: after the wake word a foll
 no wake word, and talking over an answer stops it. It ends on a few seconds of silence, or at once
 on a stop phrase ("Arrivederci", "Всё, пока", "Отбой" and a few blunter ones) or when Hermes calls
 the end command after its goodbye; a deliberate end plays a chime and the LED ring closes. Hermes can
-also speak first, which is what makes reminders and timers work.
+also speak first, which is what makes reminders and timers work, and so can agents on other machines,
+through an ntfy topic.
 
 ## How it works
 
@@ -49,14 +50,23 @@ The board handles audio and the wake word; the bridge handles speech and Hermes.
   chain for one full-duplex voice model, xAI's Voice Agent API, over a single WebSocket for the
   whole conversation. The model hears the room while it talks, decides itself when a turn is
   over or the user interrupts, and answers small talk and general questions in its own voice
-  about half a second after the user stops. Anything that needs an action, the user's data or
-  current information it hands to Hermes (`ask_hermes`, `steer_hermes`, `cancel_hermes`), and
-  keeps talking while Hermes works; Hermes' answer is then spoken sentence by sentence as it
-  streams. With voice ID the model knows who is speaking, its prompt lists the MCP servers
-  connected to Hermes, and the bridge keeps the session's conversations as its memory. Volume,
+  about half a second after the user stops. Simple current facts (the weather, the news, a rate)
+  it looks up itself with xAI's web search, and the tools of MCP servers named in the bridge's
+  config, the lights for one, it calls itself through the bridge in a fraction of a second.
+  Anything else that needs an action or the user's data it hands to Hermes (`ask_hermes`,
+  `steer_hermes`, `cancel_hermes`), and keeps talking while Hermes works; Hermes' answer is then
+  spoken sentence by sentence as it streams. With voice ID the model knows who is speaking, its
+  prompt lists the services connected to Hermes so it knows what to hand over, and the bridge
+  keeps the session's conversations as its memory, until the user asks for a new session and
+  both the history and Hermes' chat start afresh. Volume,
   microphone mute and false-wake labelling it handles at once, without a round trip through
   Hermes. It runs on the xAI subscription Hermes is signed in with, not on an API key; when the
   live session cannot start, that wake falls back to the chained pipeline.
+- **Announcements from other agents.** `say.sh` works only on the bridge's machine, so the
+  bridge can also subscribe to an [ntfy](https://ntfy.sh) topic and say what agents anywhere
+  publish there; the connection goes out from the bridge, so nothing is open to the internet.
+  The message priority sets the volume, and in the quiet hours only the most urgent ones are
+  said, and quietly.
 - **Checking the wake.** At every detection the board also sends the last three seconds the
   wake word heard to the bridge, which keeps each clip with its score. The bridge has xAI
   speech-to-text listen to the clip too; if there is no "Keryx" in it, the conversation that
@@ -86,7 +96,7 @@ Seeed's I2S firmware flashed once before any of this.
 | Firmware | ESP-IDF, C/C++ - wake word, USB Audio Class sound card, Wi-Fi link, OTA, LED panel, serial console |
 | Wake word | microWakeWord-style streaming model trained mostly on xAI-synthesized speech (28 voices, accents, speech tags) plus real takes through the board; exported to C weights |
 | Bridge | Python 3.10+, installed into its own venv as `keryx-bridge` with a systemd user service |
-| Speech | Default chained pipeline: xAI streaming STT and WebSocket TTS - chosen on measured latency (STT ~0.9-1.2 s, TTS ~360 ms to first audio with the socket already open) and cost. Opt-in live mode: xAI Voice Agent API (realtime, full-duplex), answering in about half a second, with Hermes called as a tool |
+| Speech | Default chained pipeline: xAI streaming STT and WebSocket TTS - chosen on measured latency (STT ~0.9-1.2 s, TTS ~360 ms to first audio with the socket already open) and cost. Opt-in live mode: xAI Voice Agent API (realtime, full-duplex), answering in about half a second, with its own web search, MCP tools over Streamable HTTP, and Hermes called as a tool |
 | Agent | Hermes with its API server enabled, reached over its OpenAI-compatible API |
 | Enclosure | Built into an Edifier R1100; printed mic hat and encoder knob as parametric Onshape features with STLs |
 | License | Apache-2.0; vendored `micro_frontend` (Apache-2.0, with KISS FFT BSD-3-Clause) and `usb_device_uac` (Espressif, Apache-2.0) keep their own |

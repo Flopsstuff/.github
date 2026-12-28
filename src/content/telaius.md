@@ -12,7 +12,7 @@ and swapping it is a configuration change, not a rewrite.
 What it can do today: place an outbound call with a goal and the context around it, talk in Russian,
 Polish or English, be interrupted mid-sentence and carry on, tell a refusal from a voicemail from a busy
 line, decide for itself that the errand is finished and hang up, and leave a per-call record behind. The same modem also sends and reads SMS, and another agent can
-hand Telaius a call or a text through an MCP server.
+hand Telaius a call or a text through an MCP server, by a name from a contact book rather than a number.
 The name is *telephone* plus *Aius Locutius*, the Roman disembodied voice that warned of the Gauls.
 
 ## Why it exists
@@ -55,9 +55,11 @@ through ringing and talking to the end, so a long call can be watched from outsi
 by any process that drops a cancel flag into it. One modem means one operation at a time: a second
 call or text while one is running is refused as busy rather than disturbing the live one.
 
-Outbound calls and texts go only to numbers on an allowlist unless that is switched off explicitly,
-and a policy caps the calls and texts per day, keeps quiet hours and sets a hard limit on call
-length.
+A contact book lets an agent say "call me" or "text the barbershop" instead of a number: each
+contact has an id, a name, any number of aliases and a short note on who it is, and a call to a
+contact takes that name and note as its context. Who may be called at all is one policy setting:
+by default only the people in the contact book, or anyone, or nobody. The same policy caps the
+calls and texts per day, keeps quiet hours and sets a hard limit on call length.
 
 What the agent says is configuration, not code: each language is a text file with its own
 introductions, task template and rules, so adding a language is adding a file. Russian, Polish and
@@ -67,9 +69,13 @@ English ship today.
 
 Placing a real call and holding a live conversation on it both work, driven by a single `telaius`
 command that also sends, lists, reads and deletes SMS. The agent-facing interface is built too:
-`telaius-mcp` is a stdio MCP server with tools to start a call, follow and end it, read its result,
-and send or list texts. A call started through it keeps running after the agent's own run ends, so
-the agent collects the report later. An agent on the Pi has already delegated a live call this way
+`telaius-mcp` is an MCP server with tools to start a call, follow and end it, read its result,
+send or list texts, and look up, add, change and remove contacts - an agent can search the book by
+what a contact is, not only by name. It runs over stdio, or over Streamable HTTP behind a bearer
+token for an agent on another machine, and ships as a Docker image with the modem passed through
+from the host. A call started through it keeps running after the agent's own run ends, so the agent
+collects the report later; a client that speaks the MCP Tasks extension gets the call as a task to
+poll or cancel. An agent on the Pi has already delegated a live call this way
 with a result schema and got the filled answers back, and sent an SMS through it.
 
 The hardware side is honest about what is proven and what depends on your carrier: the repository
@@ -83,7 +89,7 @@ and which are still open.
 | What you need | A 4G modem with a registered SIM, plugged into a Linux host (a Raspberry Pi is enough) |
 | Software | Python 3.11+, installed as a package |
 | Voice | A realtime speech-to-speech model, about 0.6-0.9 s from the end of your sentence to its first word |
-| Interface | The `telaius` command line, and `telaius-mcp`, an MCP server over stdio for agents |
+| Interface | The `telaius` command line, and `telaius-mcp`, an MCP server for agents over stdio or Streamable HTTP (bearer token), also as a Docker image |
 | SMS | PDU mode through the same modem, long messages split and joined |
 | Audio | Handled digitally over the modem itself - no microphone, no speaker, nothing in the room to overhear |
 

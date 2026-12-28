@@ -156,7 +156,7 @@ export const projects: Project[] = [
     category: "ai-dev-tooling",
     tagline: "MCP server for controlling Philips Hue smart lights.",
     description:
-      "An MCP server that lets Claude (and other MCP clients) control Philips Hue lights: automatic bridge discovery via mDNS, API-key setup, on/off/brightness/color control, and zone/room/grouped-light management. Ships as an MCPB bundle for Claude Desktop.",
+      "An MCP server that lets Claude (and other MCP clients) control Philips Hue lights: automatic bridge discovery via mDNS, API-key setup, on/off/brightness/color control, zone/room/grouped-light management, and control of rooms, zones, lights and scenes by name in one call, made for voice assistants. Ships as an MCPB bundle for Claude Desktop, and as an HTTP server behind a token that several clients on the network share - also a single static Go binary with no Node.js, for boards such as a Raspberry Pi Zero.",
     image: "/projects/huemcp.jpg",
     repoUrl: "https://github.com/Flopsstuff/huemcp",
     status: "active",
@@ -266,7 +266,7 @@ export const projects: Project[] = [
     tagline:
       "Hardware plus software that let an AI agent call a real number and run the errand.",
     description:
-      "A telephone an AI agent can actually use, running on hardware you own. Hand it an errand in plain words - book a haircut on Saturday after 12:00, ask whether the part is in stock - and it calls the number, holds the conversation itself, and hands back the recording, a transcript and a structured result. Other agents hand it calls through an MCP server, and the same modem sends and reads SMS.",
+      "A telephone an AI agent can actually use, running on hardware you own. Hand it an errand in plain words - book a haircut on Saturday after 12:00, ask whether the part is in stock - and it calls the number, holds the conversation itself, and hands back the recording, a transcript and a structured result. Other agents hand it calls through an MCP server, by a name from its contact book rather than a number, and the same modem sends and reads SMS.",
     image: "/projects/telaius.jpg",
     repoUrl: "https://github.com/Flopsstuff/telaius",
     status: "experimental",
@@ -278,7 +278,7 @@ export const projects: Project[] = [
     tagline:
       "\"Hey Keryx\" voice speaker for the Hermes agent - ESP32-S3 wake word plus a Wi-Fi speech bridge.",
     description:
-      "A voice speaker for the Hermes agent. A XIAO ESP32S3 on a Seeed reSpeaker Flex XVF3800 four-microphone array recognizes \"Hey Keryx\" on the device, so nothing leaves the room until the wake word is said; the request then streams over Wi-Fi to a small Python bridge next to Hermes, which runs xAI speech-to-text, asks Hermes over its OpenAI-compatible API, and streams the spoken answer back; an opt-in full-duplex live mode instead lets one realtime xAI voice model hold the conversation, answering small talk itself and handing the actual work to Hermes. Conversation continues without the wake word, talking over an answer stops it, a stop phrase or the end command closes it, a wake that turns out to be noise is ended after a second check by xAI, and Hermes can speak first for reminders and timers. The first unit is built into an Edifier R1100 speaker.",
+      "A voice speaker for the Hermes agent. A XIAO ESP32S3 on a Seeed reSpeaker Flex XVF3800 four-microphone array recognizes \"Hey Keryx\" on the device, so nothing leaves the room until the wake word is said; the request then streams over Wi-Fi to a small Python bridge next to Hermes, which runs xAI speech-to-text, asks Hermes over its OpenAI-compatible API, and streams the spoken answer back; an opt-in full-duplex live mode instead lets one realtime xAI voice model hold the conversation, answering small talk, looking up current facts and working MCP tools such as the lights itself, and handing the rest of the work to Hermes. Conversation continues without the wake word, talking over an answer stops it, a stop phrase or the end command closes it, a wake that turns out to be noise is ended after a second check by xAI, Hermes can speak first for reminders and timers, and other agents can make it speak through an ntfy topic. The first unit is built into an Edifier R1100 speaker.",
     image: "/projects/keryx.jpg",
     repoUrl: "https://github.com/Flopsstuff/keryx",
     status: "active",
@@ -302,7 +302,7 @@ export const projects: Project[] = [
     category: "hardware",
     tagline: "IBM Wheelwriter electric typewriter hacking project (embedded C++).",
     description:
-      "An IBM Wheelwriter electric typewriter hacking project written in embedded C++. Connects classic electromechanical hardware to modern interfaces.",
+      "An IBM Wheelwriter electric typewriter hacking project written in embedded C++. Connects classic electromechanical hardware to modern interfaces, and is growing an offline LLM, the \"heuristic machine\" of the Strugatskys' Tale of the Troika, for the typewriter to answer questions through.",
     image: "/projects/neonka.jpg",
     repoUrl: "https://github.com/Flopsstuff/neonka",
     status: "experimental",

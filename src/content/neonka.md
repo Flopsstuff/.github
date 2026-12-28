@@ -54,6 +54,24 @@ handshake over the shared open-collector bus.
 The Teensy appears as a USB serial device; anything written to it prints on the
 typewriter, and every keypress on the typewriter echoes back to the host.
 
+## Heuristic machine
+
+The typewriter is meant to answer questions too, through an offline LLM that plays the
+"heuristic machine" from the Strugatskys' *Tale of the Troika*. The first step is a terminal
+stand on the computer: `host/ask.py` (Python standard library only) starts `llama-server` from
+llama.cpp with Gemma 3 4B in a 4-bit quantization, sends each question together with the persona
+from `llm/persona/`, and stops the server on exit. `./scripts/ask.sh` runs it, interactively or
+for a list of questions; `--translit` gives the answers in Latin letters, because the print wheel
+has no Cyrillic. The model is about 2.5 GB, needs no account to download and around 4 GB of RAM.
+The stand is **not connected to the typewriter yet**.
+
+![The heuristic machine stand in a terminal: questions typed in Russian, answers printed in Latin transliteration](https://raw.githubusercontent.com/Flopsstuff/neonka/master/docs/images/heuristic-machine.png)
+
+```bash
+./scripts/ask.sh             # interactive, Ctrl-D quits
+./scripts/ask.sh --translit  # answers in Latin letters
+```
+
 ## Technical details
 
 | Aspect            | Detail                                                      |
@@ -74,3 +92,4 @@ Arduino Nano RP2040 project) to verify the reverse-engineered spec.
 
 - [Repository](https://github.com/Flopsstuff/neonka)
 - [Wheelwriter bus protocol docs](https://github.com/Flopsstuff/neonka/blob/master/docs/wheelwriter-bus-protocol.md)
+- [Heuristic machine: background and model comparison (in Russian)](https://github.com/Flopsstuff/neonka/blob/master/llm/CONTEXT.md)
